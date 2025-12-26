@@ -243,3 +243,51 @@ SP
     width: 100%;
   }
 }
+
+.faq__title{
+  margin:0 0 .8em;
+  font-size:clamp(20px,4vw,28px);
+}
+.acc__item + .acc__item{ margin-top:10px; }
+
+/* トリガー */
+.acc__summary{
+  list-style:none;
+  cursor:pointer;
+  padding:14px 44px 14px 16px;
+  border:1px solid #e6e6e6;
+  border-radius:12px;
+  background:#fff;
+  font-weight:700;
+  position:relative;
+}
+.acc__summary::-webkit-details-marker{ display:none; }
+.acc__summary::after{
+  content:"＋";
+  position:absolute; right:12px; top:50%; transform:translateY(-50%);
+  font-size:18px; line-height:1; color:#666;
+}
+details[open] .acc__summary::after{ content:"－"; }
+
+/* スムーズ開閉（CSSグリッドトリック） */
+.acc__panel{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .3s ease;
+}
+details[open] .acc__panel{ grid-template-rows:1fr; }
+
+.acc__inner{
+  overflow:hidden;
+  padding:0 16px 14px;
+  border-left:1px solid #f0f0f0;
+  border-right:1px solid #f0f0f0;
+  border-bottom:1px solid #e6e6e6;
+  border-radius:0 0 12px 12px;
+  background:#fff;
+}
+
+/* ダーク背景用（必要なら色を反転）
+.faq{ color:#fff; }
+.acc__summary{ background:#222; border-color:#444; }
+.acc__inner{ background:#111; border-color:#333; }
